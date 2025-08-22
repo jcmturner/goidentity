@@ -3,8 +3,9 @@ package goidentity
 import (
 	"bytes"
 	"encoding/gob"
-	"github.com/hashicorp/go-uuid"
 	"time"
+
+	"github.com/google/uuid"
 )
 
 type User struct {
@@ -22,14 +23,10 @@ type User struct {
 }
 
 func NewUser(username string) User {
-	uuid, err := uuid.GenerateUUID()
-	if err != nil {
-		uuid = "00unique-sess-ions-uuid-unavailable0"
-	}
 	return User{
 		userName:        username,
 		groupMembership: make(map[string]bool),
-		sessionID:       uuid,
+		sessionID:       uuid.New().String(),
 	}
 }
 
